@@ -1,8 +1,19 @@
 ﻿class Pedido {
   const distancia
   var itemsDePedido = []
+
+  method puedeEntregarse() = itemsDePedido.all({ item => item.esValido()})
+
+}
+class Item {
+  const cantidad
+  const producto
+
+  method esValido() = producto.hayStock(cantidad)
 }
 
-class Item {
+class Producto {
+  var stock
 
+  method hayStock(cantidad) = stock >= cantidad
 }
