@@ -97,3 +97,47 @@ class Producto {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-003-validacionextra-subclases manual -->
+## Turno 003 — 2026-12-02T20:04:40-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> agregale al metodo esValido, otra condicion llamada validacionExtra, un mensaje que se le envia a producto tambien. De preducto salen dos subclases Material y Herramienta
+
+**Respuesta del agente:**
+
+> Agregué en `solucion.wlk` lo que definiste:
+> 
+> - En `Item`, `esValido()` ahora también envía `producto.validacionExtra()`: `producto.hayStock(cantidad) && producto.validacionExtra()`.
+> - En `Producto`, creé las subclases `Material` y `Herramienta` (vacías por ahora).
+> 
+> Para completar este incremento necesito una decisión: ¿cómo querés definir `validacionExtra()`? Indicame si va en `Producto`, en `Material`, en `Herramienta`, o en cuáles, y qué debe devolver/hacer en cada caso que ya tengas decidido.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Mensajes/métodos: esValido() en Item incluye otra condición con producto.validacionExtra()
+- Entidad: Material (clase, subclase de Producto)
+- Entidad: Herramienta (clase, subclase de Producto)
+- Relación: Material y Herramienta heredan de Producto
+
+**Código escrito:** sí
+
+```wollok
+method esValido() = producto.hayStock(cantidad) && producto.validacionExtra()
+
+class Material inherits Producto {
+
+}
+
+class Herramienta inherits Producto {
+
+}
+```
+
+**Verificación:** no aplica
+
+---
