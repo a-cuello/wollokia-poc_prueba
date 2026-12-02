@@ -1,0 +1,16 @@
+
+# Local history
+.history
+
+# Obsidian local configuration
+.obsidian/
+
+# Wollok Log
+log
+*.log
+
+# Dependencies
+node_modules
+.atl/.skill-registry.cache.json
+.atl/skill-registry.md
+.DS_Store
