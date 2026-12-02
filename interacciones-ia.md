@@ -6,3 +6,45 @@
 - **Formato:** un turno por entrada, en orden cronológico.
 
 ---
+<!-- student-interaction:turno-001-pedido-item manual -->
+## Turno 001 — 2026-12-02T19:30:54-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> primero haz dentro de solucion.wlk una clase de pedido, que contega los siguientes atributos: distancia (const) itemsDePedido (variable, que sea por ahora una lista vacia). Luego una clase de Item
+
+**Respuesta del agente:**
+
+> Escribí en `solucion.wlk` lo que definiste hasta ahora:
+> 
+> - `class Pedido` con `const distancia` y `var itemsDePedido = []`.
+> - `class Item` vacía, porque pediste crearla pero no definiste todavía sus atributos ni métodos.
+> 
+> ¿Qué querés definir ahora para `Item` en el próximo incremento? (Por ejemplo, algún atributo o método; indicame el nombre y lo que ya tengas decidido.)
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: Pedido (clase)
+- Datos y relaciones: distancia (const), itemsDePedido (var, lista vacía inicial)
+- Entidad: Item (clase, vacía por ahora)
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+  const distancia
+  var itemsDePedido = []
+}
+
+class Item {
+
+}
+```
+
+**Verificación:** no aplica
+
+---
