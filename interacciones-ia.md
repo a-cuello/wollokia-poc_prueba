@@ -141,3 +141,51 @@ class Herramienta inherits Producto {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-004-validacionextra-override manual -->
+## Turno 004 — 2026-12-02T20:17:45-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> primero que el mensaje que le envia pedido al item, agregale de parametro el atributo distancia. validacionExtra dentro de producto es abstracto, para que cada subclase lo defina(aclaralo en un comentario dentro del metodo en la clase superior producto). En Esa validacion extra tiene como parametro la distancia que le llego de Pedido y la cantidad, que las envia. Dentro de herramienta agrega el metodo validacion extra, sobre escribelo y que se asegure que la distancia sea menor a 50km (puedes dejarlo como numero magico o almacenalo en un atributo {tu criterio.} sobreescribe el metodo tambien dentro de material y que se asegure que la cantidad sea igual o mayor a dos
+
+**Respuesta del agente:**
+
+> Agregué en `solucion.wlk` lo que definiste:
+> 
+> - `Pedido.puedeEntregarse()` ahora envía `item.esValido(distancia)`.
+> - `Item.esValido(distancia)` envía `producto.validacionExtra(distancia, cantidad)`.
+> - En `Producto` dejé `validacionExtra(distancia, cantidad)` con un comentario indicando que es abstracto y que cada subclase lo define.
+> - En `Herramienta` sobreescribí `validacionExtra(distancia, cantidad)` para que verifique `distancia < 50` (dejé 50 como número mágico, criterio mío para el valor literal).
+> - En `Material` sobreescribí `validacionExtra(distancia, cantidad)` para que verifique `cantidad >= 2`.
+> 
+> Nota: usé la forma de método con cuerpo/comentario en `Producto` para poder dejar el comentario; si querías otra forma concreta de “abstracto” en Wollok, decímelo y lo ajusto en el próximo incremento. ¿Qué querés definir ahora?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Mensajes/métodos: Pedido envía item.esValido(distancia); Item envía producto.validacionExtra(distancia, cantidad)
+- Método: Producto.validacionExtra(distancia, cantidad) abstracto, cada subclase lo define (aclarado con comentario)
+- Método: Herramienta.validacionExtra(distancia, cantidad) override, asegura distancia < 50km
+- Método: Material.validacionExtra(distancia, cantidad) override, asegura cantidad >= 2
+- Criterio del agente (detalle no de diseño del dominio): usar 50 como número mágico en Herramienta
+
+**Código escrito:** sí
+
+```wollok
+method puedeEntregarse() = itemsDePedido.all({ item => item.esValido(distancia) })
+method esValido(distancia) = producto.hayStock(cantidad) && producto.validacionExtra(distancia, cantidad)
+
+method validacionExtra(distancia, cantidad) {
+  // metodo abstracto: cada subclase lo define
+}
+
+override method validacionExtra(distancia, cantidad) = cantidad >= 2
+override method validacionExtra(distancia, cantidad) = distancia < 50
+```
+
+**Verificación:** no aplica
+
+---
