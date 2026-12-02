@@ -189,3 +189,64 @@ override method validacionExtra(distancia, cantidad) = distancia < 50
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-005-registrador manual -->
+## Turno 005 — 2026-12-02T20:41:24-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> crea un nuevo objeto llamado registrador, el cual contiene una lista vacia dentro de un atributo variable: pedidosEntregados. Que registrador tenga un metodo para validarEntrega(pedido) el cual le envia como mensaje al pedido si es valido (metodo que ya existe) si es valido hace un self.registrarPedido y le envia a pedido un mensaje armarPedido(). si no es valido, que contemple el error y avise que el pedido no es valido. registrarPedido es un metodo dentro de registrador que simplemente agrega a la lista que tenia el pedido nuevo. Luego armarPedido lo que hace es que le avisa a cada item que descuenteStock. cada item recibe este mensaje y le manda a producto la cantiada a descontar. Es asi que cada producto descuenta de su stock la cantidad recibida. Para los metodos con nombres no definidos, declaralos tu  y que sean claros y descriptivos, sin exagerar. Agrega otro metodo dentro de regsitrar que se llame consultarPedidosEntregados y que muestre la lista de pedidos entregaos que tiene como atributo
+
+**Respuesta del agente:**
+
+> Agregué en `solucion.wlk` lo que definiste:
+> 
+> - `object registrador` con `var pedidosEntregados = []`.
+> - `validarEntrega(pedido)`: si `pedido.puedeEntregarse()` hace `self.registrarPedido(pedido)` y `pedido.armarPedido()`; si no, usa `self.error("El pedido no es valido")`.
+> - `registrarPedido(pedido)` agrega el pedido a `pedidosEntregados`.
+> - `consultarPedidosEntregados()` devuelve la lista.
+> - `Pedido.armarPedido()` envía `descontarStock()` a cada item.
+> - `Item.descontarStock()` envía `producto.descontarStock(cantidad)`.
+> - `Producto.descontarStock(cantidad)` descuenta la cantidad del `stock`.
+> 
+> Como me autorizaste a elegir nombres no definidos, usé `descontarStock` en `Item` y `Producto` por ser claros y descriptivos. Si querés otros nombres, decímelos y los cambio en el próximo incremento.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: registrador (objeto)
+- Datos y relaciones: pedidosEntregados (var, lista vacía inicial)
+- Métodos en registrador: validarEntrega(pedido), registrarPedido(pedido), consultarPedidosEntregados()
+- Comportamiento: validarEntrega verifica pedido.puedeEntregarse(); si válido registra y arma pedido; si no, error "El pedido no es valido"
+- Método: Pedido.armarPedido() indica a cada item descontar stock
+- Método: Item descuenta stock enviando cantidad a producto; Producto descuenta cantidad recibida de su stock
+- Nombres no definidos elegidos por el agente: descontarStock(cantidad) en Producto e Item.descontarStock()
+
+**Código escrito:** sí
+
+```wollok
+object registrador {
+  var pedidosEntregados = []
+
+  method validarEntrega(pedido) {
+    if (pedido.puedeEntregarse()) {
+      self.registrarPedido(pedido)
+      pedido.armarPedido()
+    } else {
+      self.error("El pedido no es valido")
+    }
+  }
+
+  method registrarPedido(pedido) {
+    pedidosEntregados.add(pedido)
+  }
+
+  method consultarPedidosEntregados() = pedidosEntregados
+}
+```
+
+**Verificación:** no aplica
+
+---
