@@ -532,3 +532,39 @@ test "pedido no puede realizarse por condicion extra de herramientas" { ... }
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-013-reorden-tests manual -->
+## Turno 013 — 2026-12-02T21:46:20-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> aaa por el orden de los test? si es asi, cambia el pedido valido para el final del codigo y vuelve a ejecutar
+
+**Respuesta del agente:**
+
+> Moví el test `"pedido valido se registra"` al final de `testSolucion.wtest`, como pediste, y volví a ejecutar `wollok test --skipValidations -p ./`.
+> 
+> Resultado: **3 pasaron, 1 falló** (el mismo test sigue fallando, ahora en la línea 59).
+> - ✓ `"pedido no valido por stock insuficiente"`
+> - ✓ `"pedido no puede realizarse por condicion extra de material"`
+> - ✓ `"pedido no puede realizarse por condicion extra de herramientas"`
+> - ✗ `"pedido valido se registra"` — `wollok.lib.AssertionException: Value was not true` en `testSolucion.wtest:59` (`assert.that(pedido.puedeEntregarse())`)
+> 
+> No era por el orden de los tests. La causa probable es la que te marqué antes: después de `validarEntrega`, se descuenta stock; al volver a consultar `puedeEntregarse()`, el stock ya no alcanza para las cantidades del ítem. La corrección la tenés que definir vos: ¿querés cambiar esa aserción, verificar otra cosa, o cambiar el comportamiento del modelo?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Reordenar tests: mover el test de pedido válido al final del archivo
+
+**Código escrito:** sí
+
+```wollok
+// Se movió "pedido valido se registra" al final de testSolucion.wtest
+```
+
+**Verificación:** wollok test --skipValidations -p ./ — 3 passed, 1 failed; falla "pedido valido se registra" con AssertionException: Value was not true en testSolucion.wtest:59
+
+---

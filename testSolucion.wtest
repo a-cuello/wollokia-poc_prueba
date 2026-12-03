@@ -1,22 +1,5 @@
 ﻿import solucion.*
 
-test "pedido valido se registra" {
-  const arena = new Material(stock = 8, precioBase = 100, valorKilometro = 3)
-  const martillo = new Herramienta(stock = 5, precioBase = 50)
-  const soldadora = new HerramientaElectronica(stock = 4, precioBase = 200)
-
-  const itemArena = new Item(cantidad = 3, producto = arena)
-  const itemMartillo = new Item(cantidad = 2, producto = martillo)
-  const itemSoldadora = new Item(cantidad = 4, producto = soldadora)
-
-  const pedido = new Pedido(distancia = 25, itemsDePedido = [itemArena, itemMartillo, itemSoldadora])
-
-  coordinador.validarEntrega(pedido)
-
-  assert.that(pedido.puedeEntregarse())
-  assert.that(coordinador.consultarPedidosEntregados().contains(pedido))
-}
-
 test "pedido no valido por stock insuficiente" {
   const arena = new Material(stock = 8, precioBase = 100, valorKilometro = 3)
   const martillo = new Herramienta(stock = 5, precioBase = 50)
@@ -58,4 +41,21 @@ test "pedido no puede realizarse por condicion extra de herramientas" {
   const pedido = new Pedido(distancia = 100, itemsDePedido = [itemArena, itemMartillo, itemSoldadora])
 
   assert.notThat(pedido.puedeEntregarse())
+}
+
+test "pedido valido se registra" {
+  const arena = new Material(stock = 8, precioBase = 100, valorKilometro = 3)
+  const martillo = new Herramienta(stock = 5, precioBase = 50)
+  const soldadora = new HerramientaElectronica(stock = 4, precioBase = 200)
+
+  const itemArena = new Item(cantidad = 3, producto = arena)
+  const itemMartillo = new Item(cantidad = 2, producto = martillo)
+  const itemSoldadora = new Item(cantidad = 4, producto = soldadora)
+
+  const pedido = new Pedido(distancia = 25, itemsDePedido = [itemArena, itemMartillo, itemSoldadora])
+
+  coordinador.validarEntrega(pedido)
+
+  assert.that(pedido.puedeEntregarse())
+  assert.that(coordinador.consultarPedidosEntregados().contains(pedido))
 }
