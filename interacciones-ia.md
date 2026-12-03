@@ -435,3 +435,53 @@ class HerramientaElectronica inherits Herramienta {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-011-test-valido manual -->
+## Turno 011 — 2026-12-02T21:34:36-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> el stock de arena es 8, de martillo es 5 y de soldadora es 4. los items dentro de pedito tienen esos productos y piden 3 de arena, 2 martillos y 4 soldadoras. verifica ambas cosas que es valido y que se registro
+
+**Respuesta del agente:**
+
+> Escribí el primer test en `testSolucion.wtest` con los datos que definiste: `arena` (Material, stock 8, precioBase 100, valorKilometro 3), `martillo` (Herramienta, stock 5, precioBase 50), `soldadora` (HerramientaElectronica, stock 4), pedido a distancia 25 con ítems de 3 arena, 2 martillos y 4 soldadoras. El test envía `coordinador.validarEntrega(pedido)` y verifica que `pedido.puedeEntregarse()` sea verdadero y que `coordinador.consultarPedidosEntregados()` contenga el pedido.
+> 
+> Tomé dos detalles que no habías especificado: el nombre del test (`"pedido valido se registra"`) y el `precioBase` de `soldadora` (lo puse en 200) porque `Producto` requiere `precioBase`. Si querés otros valores/nombre, decímelos y lo ajusto. ¿Querés definir ahora el segundo test (el de stock insuficiente)?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Instancias/productos: arena Material (stock 8, valorKilometro 3, precioBase 100), martillo Herramienta (stock 5, precioBase 50), soldadora HerramientaElectronica (stock 4)
+- Pedido: distancia 25, items con productos anteriores y cantidades 3 arena, 2 martillos, 4 soldadoras
+- Comportamiento del test: enviar a coordinador el pedido y validar con validarEntrega; verificar que es válido y que se registró
+- Detalles elegidos por el agente por faltar definición: nombre del test "pedido valido se registra", precioBase de soldadora = 200
+
+**Código escrito:** sí
+
+```wollok
+import "solucion.wlk"
+
+test "pedido valido se registra" {
+  const arena = new Material(stock = 8, precioBase = 100, valorKilometro = 3)
+  const martillo = new Herramienta(stock = 5, precioBase = 50)
+  const soldadora = new HerramientaElectronica(stock = 4, precioBase = 200)
+
+  const itemArena = new Item(cantidad = 3, producto = arena)
+  const itemMartillo = new Item(cantidad = 2, producto = martillo)
+  const itemSoldadora = new Item(cantidad = 4, producto = soldadora)
+
+  const pedido = new Pedido(distancia = 25, itemsDePedido = [itemArena, itemMartillo, itemSoldadora])
+
+  coordinador.validarEntrega(pedido)
+
+  assert.that(pedido.puedeEntregarse())
+  assert.that(coordinador.consultarPedidosEntregados().contains(pedido))
+}
+```
+
+**Verificación:** no aplica
+
+---
