@@ -685,3 +685,40 @@ test "el coordinador evalua dos pedidos validos" { ... }
 **Verificación:** wollok test --skipValidations -p ./ — 4 passed, 1 errored; "el coordinador evalua dos pedidos validos" lanza DomainException "El pedido no es valido" (solucion.wlk:73, testSolucion.wtest:84)
 
 ---
+<!-- student-interaction:turno-017-ajuste-cantidades-dos-pedidos manual -->
+## Turno 017 — 2026-12-03T01:19:17-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> tenes razon, baja la cantidad de cada item hasta que alcance la cantidad en stock
+
+**Respuesta del agente:**
+
+> Ajusté las cantidades en el test `"el coordinador evalua dos pedidos validos"` para que el stock compartido alcance: las soldadoras de ambos pedidos pasaron de 4 a 2 (los ítems de arena y martillo ya sumaban dentro del stock disponible). Volví a ejecutar `wollok test --skipValidations -p ./`.
+> 
+> Resultado: **5 passed, 0 failed**.
+> - ✓ `"pedido no valido por stock insuficiente"`
+> - ✓ `"pedido no puede realizarse por condicion extra de material"`
+> - ✓ `"pedido no puede realizarse por condicion extra de herramientas"`
+> - ✓ `"validaciones frente a un pedido valido"`
+> - ✓ `"el coordinador evalua dos pedidos validos"`
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Bajar la cantidad de cada ítem hasta que alcance la cantidad en stock en el test de dos pedidos válidos
+
+**Código escrito:** sí
+
+```wollok
+const itemSoldadora = new Item(cantidad = 2, producto = soldadora)
+...
+const itemSoldadora2 = new Item(cantidad = 2, producto = soldadora)
+```
+
+**Verificación:** wollok test --skipValidations -p ./ — 5 passed, 0 failed
+
+---

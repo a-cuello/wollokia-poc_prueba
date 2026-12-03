@@ -70,13 +70,13 @@ test "el coordinador evalua dos pedidos validos" {
 
   const itemArena = new Item(cantidad = 3, producto = arena)
   const itemMartillo = new Item(cantidad = 2, producto = martillo)
-  const itemSoldadora = new Item(cantidad = 4, producto = soldadora)
+  const itemSoldadora = new Item(cantidad = 2, producto = soldadora)
 
   const pedido = new Pedido(distancia = 25, itemsDePedido = [itemArena, itemMartillo, itemSoldadora])
 
   const itemArena2 = new Item(cantidad = 2, producto = arena)
   const itemMartillo2 = new Item(cantidad = 2, producto = martillo)
-  const itemSoldadora2 = new Item(cantidad = 4, producto = soldadora)
+  const itemSoldadora2 = new Item(cantidad = 2, producto = soldadora)
 
   const pedido2 = new Pedido(distancia = 25, itemsDePedido = [itemArena2, itemMartillo2, itemSoldadora2])
 
