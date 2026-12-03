@@ -27,6 +27,8 @@ class Producto {
   var stock
   const precioBase
 
+  method stock() = stock
+
   method hayStock(cantidad) = stock >= cantidad
 
   method validacionExtra(distancia, cantidad) {

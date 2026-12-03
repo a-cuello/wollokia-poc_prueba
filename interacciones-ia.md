@@ -604,3 +604,51 @@ assert.that(coordinador.consultarPedidosEntregados().contains(pedido))
 **Verificación:** wollok test --skipValidations -p ./ — 4 passed, 0 failed
 
 ---
+<!-- student-interaction:turno-015-tests-precio-stock-dos-pedidos manual -->
+## Turno 015 — 2026-12-03T00:50:03-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> "pedido valido se registra" pasa a ser "validaciones frente a un pedido valido", el nuevo se llama "el coordinador evalua dos pedidos validos". los asserts que se evaluan dado un pedido valido, ponlos detro de validaciones frente a un pedido valido
+
+**Respuesta del agente:**
+
+> Hice los cambios que pediste:
+> 
+> - Renombré el test `"pedido valido se registra"` a `"validaciones frente a un pedido valido"`.
+> - Dentro de ese test agregué `assert.equals(3425, pedido.precioTotal())` y asserts de stock restado para cada producto, consultando el stock con la resta de las cantidades definidas en los ítems: `arena.stock() == 8-3`, `martillo.stock() == 5-2`, `soldadora.stock() == 4-4`.
+> - Para poder consultar el stock desde el test, agregué `method stock() = stock` en `Producto` (detalle necesario; si preferías otro nombre/mecanismo, decímelo).
+> - Agregué el test `"el coordinador evalua dos pedidos validos"` con las mismas instancias base y dos pedidos (mismos productos; en el segundo, el ítem de arena tiene cantidad 2). El coordinador registra ambos y se verifica que ambos estén en la lista.
+> 
+> No ejecuté los tests en este turno. ¿Querés que los ejecute?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Renombre de test: "pedido valido se registra" -> "validaciones frente a un pedido valido"
+- Nuevo test: "el coordinador evalua dos pedidos validos"
+- En "validaciones frente a un pedido valido": verificar precioTotal 3425 y que stock sea restado (assert por producto consultando stock restado con la resta de cantidades definidas en los ítems)
+- En "el coordinador evalua dos pedidos validos": mismas instancias base y otro pedido, mismos productos pero ítem de arena cantidad 2; coordinador registra ambos y se valida que ambos estén en la lista
+- Detalle del agente necesario: agregar Producto.stock() para consultar stock desde tests
+
+**Código escrito:** sí
+
+```wollok
+test "validaciones frente a un pedido valido" {
+  ...
+  assert.that(coordinador.consultarPedidosEntregados().contains(pedido))
+  assert.equals(3425, pedido.precioTotal())
+  assert.equals(8 - 3, arena.stock())
+  assert.equals(5 - 2, martillo.stock())
+  assert.equals(4 - 4, soldadora.stock())
+}
+
+test "el coordinador evalua dos pedidos validos" { ... }
+```
+
+**Verificación:** no aplica
+
+---
