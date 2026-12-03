@@ -4,9 +4,11 @@
 
   method puedeEntregarse() = itemsDePedido.all({ item => item.esValido(distancia) })
 
-  method armarPedido() {
+  method descontarItems() {
     itemsDePedido.forEach({ item => item.descontarStock() })
   }
+
+  method precioTotal() = itemsDePedido.sum({ item => item.calcularPrecio(distancia) })
 }
 class Item {
   const cantidad
@@ -17,10 +19,13 @@ class Item {
   method descontarStock() {
     producto.descontarStock(cantidad)
   }
+
+  method calcularPrecio(distancia) = cantidad * producto.calcularPrecio(distancia)
 }
 
 class Producto {
   var stock
+  const precioBase
 
   method hayStock(cantidad) = stock >= cantidad
 
@@ -31,23 +36,43 @@ class Producto {
   method descontarStock(cantidad) {
     stock = stock - cantidad
   }
+
+  method calcularPrecio(distancia) = precioBase + self.costoAdicional(distancia)
+
+  method costoAdicional(distancia) {
+    // metodo abstracto: cada subclase lo define
+  }
 }
 
 class Material inherits Producto {
+  const valorKilometro
+
   override method validacionExtra(distancia, cantidad) = cantidad >= 2
+
+  override method costoAdicional(distancia) = valorKilometro * distancia
 }
 
 class Herramienta inherits Producto {
   override method validacionExtra(distancia, cantidad) = distancia < 50
+
+  override method costoAdicional(distancia) = 0
 }
 
-object registrador {
+class HerramientaElectronica inherits Producto {
+  const garantia
+
+  override method validacionExtra(distancia, cantidad) = distancia < 50
+
+  override method costoAdicional(distancia) = garantia * 500
+}
+
+object coordinador {
   var pedidosEntregados = []
 
   method validarEntrega(pedido) {
     if (pedido.puedeEntregarse()) {
       self.registrarPedido(pedido)
-      pedido.armarPedido()
+      pedido.descontarItems()
     } else {
       self.error("El pedido no es valido")
     }

@@ -250,3 +250,59 @@ object registrador {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-006-precio-coordinador manual -->
+## Turno 006 — 2026-12-02T21:02:17-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> mejor cambia armarPedido() por el nombre descontar items. Luego crea un metodo dentro de Pedido el cual sea precioTotal() este le envia a cada item calcularPrecio() y hace la suma total de todos los items. Alli cada item multiplica la cantidad por el precio de producto. producto recibe el mensaje de item y calcula: con su atributo definido constante su precioBase + un costo adicional. El costo adicional es un metodo abstracto dento de producto. este sera definido por cada subclase: herramientas no hace nada, materiales tiene su atributo valorKilometro y lo multiplica por los kilometros que le llegan por parametro. Agrega ademas una nueva sublase de producto que sea HerramientasElectronicas, que tienen su atributo de garantia y en costo adicional la multipliquen por 500. y cambiale el nombre de registrador a coordinador
+
+**Respuesta del agente:**
+
+> Hice los cambios que pediste en `solucion.wlk`:
+>
+> - Renombré `Pedido.armarPedido()` a `Pedido.descontarItems()` y actualicé `coordinador.validarEntrega(pedido)` para usarlo.
+> - Agregué `Pedido.precioTotal()`, que suma `calcularPrecio(distancia)` de cada item.
+> - Agregué `Item.calcularPrecio(distancia) = cantidad * producto.calcularPrecio(distancia)`.
+> - En `Producto` agregué `const precioBase`, `calcularPrecio(distancia) = precioBase + self.costoAdicional(distancia)` y `costoAdicional(distancia)` como método abstracto (con comentario, igual que `validacionExtra`).
+> - `Herramienta`: `override method costoAdicional(distancia) = 0`.
+> - `Material`: agregué `const valorKilometro` y `override method costoAdicional(distancia) = valorKilometro * distancia`.
+> - Agregué `class HerramientaElectronica inherits Producto` con `const garantia`, `validacionExtra` sobrescrito como `distancia < 50` (mismo criterio que Herramienta, para que quede completo) y `override method costoAdicional(distancia) = garantia * 500`.
+> - Renombré el objeto `registrador` a `coordinador`.
+>
+> Para que `Material` pueda recibir los kilómetros por parámetro como pediste, hice que `precioTotal/calcularPrecio` pasen `distancia` en la cadena de mensajes. También definí `validacionExtra` en `HerramientaElectronica` (lo puse igual que Herramienta) porque `Producto` lo requiere; si querías otra condición, decímelo. ¿Qué querés definir en el próximo incremento?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Renombre: Pedido.armarPedido() -> Pedido.descontarItems()
+- Método: Pedido.precioTotal() suma calcularPrecio() de cada item
+- Método: Item.calcularPrecio() multiplica cantidad por precio de producto
+- Método: Producto.calcularPrecio() = precioBase (const) + costoAdicional
+- Método: Producto.costoAdicional(distancia) abstracto, definido por subclases
+- Herramienta: costoAdicional no hace nada (implementado como 0)
+- Material: agrega const valorKilometro; costoAdicional = valorKilometro * distancia
+- Nueva subclase: HerramientaElectronica inherits Producto, const garantia; costoAdicional = garantia * 500
+- Renombre: objeto registrador -> coordinador
+- Detalles necesarios para encajar lo pedido: pasar distancia en precioTotal/calcularPrecio; validacionExtra en HerramientaElectronica definido como distancia < 50 (criterio del agente)
+
+**Código escrito:** sí
+
+```wollok
+method descontarItems() { itemsDePedido.forEach({ item => item.descontarStock() }) }
+method precioTotal() = itemsDePedido.sum({ item => item.calcularPrecio(distancia) })
+method calcularPrecio(distancia) = cantidad * producto.calcularPrecio(distancia)
+method calcularPrecio(distancia) = precioBase + self.costoAdicional(distancia)
+method costoAdicional(distancia) { /* metodo abstracto */ }
+override method costoAdicional(distancia) = 0 // Herramienta
+override method costoAdicional(distancia) = valorKilometro * distancia // Material
+class HerramientaElectronica inherits Producto { const garantia; override method costoAdicional(distancia) = garantia * 500 }
+object coordinador { ... }
+```
+
+**Verificación:** no aplica
+
+---
