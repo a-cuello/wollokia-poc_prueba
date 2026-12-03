@@ -485,3 +485,50 @@ test "pedido valido se registra" {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-012-tests-validaciones manual -->
+## Turno 012 — 2026-12-02T21:42:07-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> si, cambia el import. ahora el segundo test crea mismas instancias (identicas) pero cambia esto: que pida 7 soldadoras. entonces el test se deberia asegurar que sea invalido el pedido y salte error. que aclare que el pedido no es valido por stock en el nombre del test. crea otro test, mismas instancias originales pero que pida solo 1 de arena (item del pedido) para que se purebe la condicion extra de material. entonces este valida que el pedido no puede hacerse. que el nombre del test aclare que no puede realizarse por condicion extra. crea un ultimo test con las misma instancias originales, pero que la distancia del pedido sea 100, asi se controla la condicion extra de herramientas. que el nombre del test aclare que es por esto
+
+**Respuesta del agente:**
+
+> Cambié el import a `import solucion.*` y agregué los 3 tests que pediste en `testSolucion.wtest`, usando las mismas instancias base que definiste.
+> 
+> - `"pedido no valido por stock insuficiente"`: pide 7 soldadoras; verifica `assert.throwsException({ coordinador.validarEntrega(pedido) })` y también `assert.notThat(pedido.puedeEntregarse())`.
+> - `"pedido no puede realizarse por condicion extra de material"`: pide 1 de arena; verifica `assert.notThat(pedido.puedeEntregarse())`.
+> - `"pedido no puede realizarse por condicion extra de herramientas"`: distancia 100; verifica `assert.notThat(pedido.puedeEntregarse())`.
+> 
+> En el test de stock agregué la verificación de que salta error, como pediste, y también que el pedido no es válido. ¿Querés que ejecute los tests o definimos otro incremento?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Cambiar import a `import solucion.*`
+- Test 2: mismas instancias originales, 7 soldadoras; inválido por stock insuficiente y debe saltar error; nombre aclara stock
+- Test 3: mismas instancias originales, 1 de arena; valida condición extra de material; nombre aclara condición extra de material
+- Test 4: mismas instancias originales, distancia 100; valida condición extra de herramientas; nombre aclara condición extra de herramientas
+- Detalle del agente: usar assert.throwsException para “salte error” y mantener assert.notThat(pedido.puedeEntregarse()) donde aplica
+
+**Código escrito:** sí
+
+```wollok
+import solucion.*
+
+test "pedido no valido por stock insuficiente" {
+  ...
+  assert.throwsException({ coordinador.validarEntrega(pedido) })
+  assert.notThat(pedido.puedeEntregarse())
+}
+
+test "pedido no puede realizarse por condicion extra de material" { ... }
+test "pedido no puede realizarse por condicion extra de herramientas" { ... }
+```
+
+**Verificación:** no aplica
+
+---
