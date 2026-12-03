@@ -371,3 +371,41 @@ class HerramientaElectronica inherits Herramienta {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-009-garantia-super manual -->
+## Turno 009 — 2026-12-02T21:14:50-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> sisi que se conserve el "<=" ahora mejor haz que la garantia sea la razon por la que se suman 500 (no 500 * garantia) asi que saca el atributo y simplemente haz un super sumando
+
+**Respuesta del agente:**
+
+> Hice el cambio que pediste en `solucion.wlk`:
+>
+> - Conservé el `distancia <= 50` en `Herramienta.validacionExtra`.
+> - En `HerramientaElectronica` saqué el atributo `garantia` y cambié `costoAdicional` a `override method costoAdicional(distancia) = super(distancia) + 500`, tomando la garantía como la razón para sumar 500.
+>
+> ¿Qué querés definir en el próximo incremento?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Conservar distancia <= 50 en Herramienta.validacionExtra
+- HerramientaElectronica: la garantía es la razón por la que se suman 500 (no 500 * garantia)
+- Quitar el atributo garantia de HerramientaElectronica
+- costoAdicional en HerramientaElectronica usa super sumando 500
+
+**Código escrito:** sí
+
+```wollok
+class HerramientaElectronica inherits Herramienta {
+  override method costoAdicional(distancia) = super(distancia) + 500
+}
+```
+
+**Verificación:** no aplica
+
+---

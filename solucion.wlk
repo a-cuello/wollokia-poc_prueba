@@ -51,15 +51,13 @@ class Material inherits Producto {
 }
 
 class Herramienta inherits Producto {
-  override method validacionExtra(distancia, cantidad) = distancia < 50
+  override method validacionExtra(distancia, cantidad) = distancia <= 50
 
   override method costoAdicional(distancia) = 0
 }
 
 class HerramientaElectronica inherits Herramienta {
-  const garantia
-
-  override method costoAdicional(distancia) = garantia * 500
+  override method costoAdicional(distancia) = super(distancia) + 500
 }
 
 object coordinador {
