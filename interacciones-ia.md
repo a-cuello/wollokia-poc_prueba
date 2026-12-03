@@ -568,3 +568,39 @@ test "pedido no puede realizarse por condicion extra de herramientas" { ... }
 **Verificación:** wollok test --skipValidations -p ./ — 3 passed, 1 failed; falla "pedido valido se registra" con AssertionException: Value was not true en testSolucion.wtest:59
 
 ---
+<!-- student-interaction:turno-014-ajuste-test-valido manual -->
+## Turno 014 — 2026-12-02T21:47:51-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> sisi ahi entendi, mejor saca ese assert de puedeEntregarse y dejalo solo con el registro, ya que si se registra es por que es valido
+
+**Respuesta del agente:**
+
+> Saqué el `assert.that(pedido.puedeEntregarse())` del test `"pedido valido se registra"` y dejé solo la verificación de que el pedido se registró en el coordinador. Volví a ejecutar `wollok test --skipValidations -p ./`.
+> 
+> Resultado: **4 passed, 0 failed**.
+> - ✓ `"pedido no valido por stock insuficiente"`
+> - ✓ `"pedido no puede realizarse por condicion extra de material"`
+> - ✓ `"pedido no puede realizarse por condicion extra de herramientas"`
+> - ✓ `"pedido valido se registra"`
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- En el test "pedido valido se registra", quitar la aserción de puedeEntregarse() y dejar solo la verificación del registro
+
+**Código escrito:** sí
+
+```wollok
+coordinador.validarEntrega(pedido)
+
+assert.that(coordinador.consultarPedidosEntregados().contains(pedido))
+```
+
+**Verificación:** wollok test --skipValidations -p ./ — 4 passed, 0 failed
+
+---

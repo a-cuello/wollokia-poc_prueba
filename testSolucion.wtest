@@ -56,6 +56,5 @@ test "pedido valido se registra" {
 
   coordinador.validarEntrega(pedido)
 
-  assert.that(pedido.puedeEntregarse())
   assert.that(coordinador.consultarPedidosEntregados().contains(pedido))
 }
