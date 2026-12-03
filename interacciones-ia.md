@@ -409,3 +409,29 @@ class HerramientaElectronica inherits Herramienta {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-010-tests-rechazo manual -->
+## Turno 010 — 2026-12-02T21:26:29-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> a epico entonces. en test solucion crea por ahora dos test para controlar la validez de un pedido. crea las instancias necesarias para evaluar el pedido. asiganles valores al azar, pero que cumplan con una condicion: que un test marque que es valido (los items tienen stock y cumplen las condiciones extra) y otro que pruebe si con estock insuficiente no se descuenta ni nada (al menos un item no tiene stock)
+
+**Respuesta del agente:**
+
+> No puedo escribir esos tests por vos tal como están pedidos, porque elegir las instancias, sus nombres y los valores “al azar” sería tomar decisiones de diseño/datos que te corresponden. Tampoco puedo armar el escenario completo sin que lo definas.
+> 
+> Sí puedo ayudarte si me definís cada test. Para avanzar, decime solo el primer test: nombre del test, qué objetos/clases instanciás (con nombres y valores concretos), qué pedido armás y cuál es el resultado esperado (por ejemplo, qué debe devolver `puedeEntregarse()` o qué stock debe quedar). Con eso lo escribo fielmente.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Ninguna.
+
+**Código escrito:** no
+
+**Verificación:** no aplica
+
+---
