@@ -306,3 +306,44 @@ object coordinador { ... }
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-007-ajustes-costo-items manual -->
+## Turno 007 — 2026-12-02T21:10:42-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> costo adicional sacale los corchetes asi no hay error, deja el comentario igual. Luego haz mejor que herramientasElectronicas sea subclase de erramientas el cual nada mas reescriba el costo adicional. items no varia no? haz que sea const
+
+**Respuesta del agente:**
+
+> Hice los cambios que pediste en `solucion.wlk`:
+>
+> - `Producto.costoAdicional(distancia)` quedó sin llaves/cuerpo, con el comentario en la misma línea: `method costoAdicional(distancia) // metodo abstracto: cada subclase lo define`.
+> - `HerramientaElectronica` ahora hereda de `Herramienta` y solo sobreescribe `costoAdicional(distancia) = garantia * 500`.
+> - Cambié `itemsDePedido` en `Pedido` a `const itemsDePedido = []`.
+>
+> Sobre tu pregunta "items no varia no?": con el diseño actual, la referencia a la lista no se reasigna; si solo agregás/quitás elementos dentro de la lista, `const` está bien en Wollok (lo que no cambia es la referencia). Lo dejé como `const` como pediste. ¿Qué querés definir en el próximo incremento?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Método: Producto.costoAdicional(distancia) sin corchetes/cuerpo, manteniendo el comentario
+- Relación: HerramientaElectronica pasa a ser subclase de Herramienta y solo reescribe costoAdicional
+- Dato: Pedido.itemsDePedido pasa a ser const
+
+**Código escrito:** sí
+
+```wollok
+const itemsDePedido = []
+method costoAdicional(distancia) // metodo abstracto: cada subclase lo define
+class HerramientaElectronica inherits Herramienta {
+  const garantia
+  override method costoAdicional(distancia) = garantia * 500
+}
+```
+
+**Verificación:** no aplica
+
+---

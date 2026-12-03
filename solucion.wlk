@@ -1,6 +1,6 @@
 ﻿class Pedido {
   const distancia
-  var itemsDePedido = []
+  const itemsDePedido = []
 
   method puedeEntregarse() = itemsDePedido.all({ item => item.esValido(distancia) })
 
@@ -39,9 +39,7 @@ class Producto {
 
   method calcularPrecio(distancia) = precioBase + self.costoAdicional(distancia)
 
-  method costoAdicional(distancia) {
-    // metodo abstracto: cada subclase lo define
-  }
+  method costoAdicional(distancia) // metodo abstracto: cada subclase lo define
 }
 
 class Material inherits Producto {
@@ -58,10 +56,8 @@ class Herramienta inherits Producto {
   override method costoAdicional(distancia) = 0
 }
 
-class HerramientaElectronica inherits Producto {
+class HerramientaElectronica inherits Herramienta {
   const garantia
-
-  override method validacionExtra(distancia, cantidad) = distancia < 50
 
   override method costoAdicional(distancia) = garantia * 500
 }
