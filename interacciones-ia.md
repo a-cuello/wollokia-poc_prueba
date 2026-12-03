@@ -652,3 +652,36 @@ test "el coordinador evalua dos pedidos validos" { ... }
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-016-ejecucion-tests manual -->
+## Turno 016 — 2026-12-03T00:52:23-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> ejecuta!
+
+**Respuesta del agente:**
+
+> Ejecuté `wollok test --skipValidations -p ./`.
+> 
+> Resultado: **4 passed, 1 errored**.
+> - ✓ `"pedido no valido por stock insuficiente"`
+> - ✓ `"pedido no puede realizarse por condicion extra de material"`
+> - ✓ `"pedido no puede realizarse por condicion extra de herramientas"`
+> - ✓ `"validaciones frente a un pedido valido"`
+> - ✗ `"el coordinador evalua dos pedidos validos"` — `wollok.lang.DomainException: El pedido no es valido` en `solucion.wlk:73` (llamado desde `coordinador.validarEntrega` en `solucion.wlk:69`, test `testSolucion.wtest:84`).
+> 
+> Observación (sin corregir): en ese test ambos pedidos usan los mismos objetos producto (`arena`, `martillo`, `soldadora`). El primer `validarEntrega(pedido)` descuenta stock; cuando se valida `pedido2`, la arena ya quedó con stock 5 y el `itemArena2` pide 2, pero además el stock total ya fue afectado por el primer pedido (y la soldadora quedó en 0 tras el primer descuento). Eso puede hacer que el segundo pedido no sea válido. La corrección la tenés que definir vos.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Ninguna.
+
+**Código escrito:** no
+
+**Verificación:** wollok test --skipValidations -p ./ — 4 passed, 1 errored; "el coordinador evalua dos pedidos validos" lanza DomainException "El pedido no es valido" (solucion.wlk:73, testSolucion.wtest:84)
+
+---
