@@ -347,3 +347,27 @@ class HerramientaElectronica inherits Herramienta {
 **Verificación:** no aplica
 
 ---
+<!-- student-interaction:turno-008-garantia-consulta manual -->
+## Turno 008 — 2026-12-02T21:12:13-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> otra consulta, es 500 * garantia o garantia es la razon por la que se suman 500
+
+**Respuesta del agente:**
+
+> No puedo decidir eso por vos. ¿Cómo querés que se calcule el `costoAdicional(distancia)` en `HerramientaElectronica`: que sea `garantia * 500`, o que la garantía sea la razón para sumar un valor fijo de 500 (u otra regla)? Indicame la fórmula o el comportamiento que querés y lo ajusto en el próximo incremento.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Ninguna.
+
+**Código escrito:** no
+
+**Verificación:** no aplica
+
+---
